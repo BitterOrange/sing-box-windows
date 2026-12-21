@@ -20,7 +20,9 @@ export default {
     gotIt: '知道了',
     running: '运行中',
     stopped: '已停止',
-    minimizedToTray: '已最小化到通知区域',
+    minimizedToTray: '已最小化到系统托盘',
+    minimizedToNotificationArea: '已最小化到通知区域',
+    minimizedToMenuBar: '已最小化到菜单栏',
   },
   nav: {
     home: '首页',
@@ -619,7 +621,9 @@ export default {
     startup: {
       title: '启动设置',
       description: '配置应用启动和自动运行选项',
-      autoHideToTrayOnAutostart: '自动启动后隐藏到通知区域',
+      autoHideToTrayOnAutostart: '自动启动后隐藏到系统托盘',
+      autoHideToNotificationAreaOnAutostart: '自动启动后隐藏到通知区域',
+      autoHideToMenuBarOnAutostart: '自动启动后隐藏到菜单栏',
       autoHideToTrayOnAutostartDesc:
         '仅在登录时自动启动拉起应用时生效。关闭后，应用会在登录自动启动时直接显示主窗口。',
       highPriority: '高优先级启动（Windows 服务）',
@@ -630,8 +634,13 @@ export default {
       highPriorityNeedsRepair: '检测到启动器服务版本或程序路径已变化，建议修复。',
       highPriorityRepair: '修复',
       closeBehavior: '关闭窗口行为',
-      closeBehaviorDesc: '选择点击关闭按钮后是隐藏到通知区域，还是销毁窗口以降低后台内存占用',
-      closeBehaviorHide: '隐藏到通知区域',
+      closeBehaviorDesc: '选择点击关闭按钮后是隐藏到系统托盘，还是销毁窗口以降低后台内存占用',
+      closeBehaviorNotificationAreaDesc:
+        '选择点击关闭按钮后是隐藏到通知区域，还是销毁窗口以降低后台内存占用',
+      closeBehaviorMenuBarDesc: '选择点击关闭按钮后是隐藏到菜单栏，还是销毁窗口以降低后台内存占用',
+      closeBehaviorHide: '隐藏到系统托盘',
+      closeBehaviorHideNotificationArea: '隐藏到通知区域',
+      closeBehaviorHideMenuBar: '隐藏到菜单栏',
       closeBehaviorLightweight: '轻量模式（销毁窗口）',
       enabled: '登录时自动启动已启用',
       disabled: '登录时自动启动已禁用',

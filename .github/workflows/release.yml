@@ -152,8 +152,33 @@ jobs:
           retention-days: 1
 
 
+  check-android-signing:
+    name: Check Android signing secrets
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      enabled: ${{ steps.check.outputs.enabled }}
+    steps:
+      - name: Check signing secrets
+        id: check
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_KEY_ALIAS" ] && [ -n "$ANDROID_KEY_PASSWORD" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::未配置完整的 ANDROID_KEYSTORE_* 签名密钥，跳过 Android APK 构建"
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
   build-android:
     name: Build (android-arm64)
+    needs: [check-android-signing]
+    if: needs.check-android-signing.outputs.enabled == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -334,6 +359,7 @@ jobs:
           path: macos-intel-artifacts/
 
       - name: Download Android artifacts
+        if: needs.build-android.result == 'success'
         uses: actions/download-artifact@v4
         continue-on-error: true
         with:

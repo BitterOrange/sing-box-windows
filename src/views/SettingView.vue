@@ -185,6 +185,7 @@ import PortSettingsDialog from '@/components/common/PortSettingsDialog.vue'
 import { ACCENT_PRESETS, TUN_STACK_OPTIONS } from '@/views/setting/setting-options'
 import { useKernelDownload } from '@/views/setting/useKernelDownload'
 import { usePlatformCapabilities } from '@/composables/usePlatformCapabilities'
+import { formatCloseBehaviorHide } from '@/composables/useTrayAreaText'
 import { LAUNCHER_SERVICE_UAC_CANCELLED } from '@/services/launcher-service'
 import { useUpdateProgressListener } from '@/views/setting/useUpdateProgressListener'
 import SettingsBasicTab from '@/views/setting/components/SettingsBasicTab.vue'
@@ -200,6 +201,7 @@ const { t } = useI18n()
 
 // 平台能力开关：移动端隐藏「下载 / 导入内核」tab、开机自启与托盘行为、应用内更新
 const {
+  capabilities,
   supportsTray,
   supportsLauncherService,
   supportsUpdateCheck,
@@ -296,7 +298,7 @@ const updateChannelOptions = computed<{ label: string; value: UpdateChannel }[]>
   { label: t('setting.update.channelAutobuild'), value: 'autobuild' },
 ])
 const trayCloseBehaviorOptions = computed<{ label: string; value: TrayCloseBehavior }[]>(() => [
-  { label: t('setting.startup.closeBehaviorHide'), value: 'hide' },
+  { label: formatCloseBehaviorHide(t, capabilities.value.platform), value: 'hide' },
   { label: t('setting.startup.closeBehaviorLightweight'), value: 'lightweight' },
 ])
 

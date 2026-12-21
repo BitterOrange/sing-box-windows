@@ -20,7 +20,9 @@ export default {
     gotIt: 'Got it',
     running: 'Running',
     stopped: 'Stopped',
-    minimizedToTray: 'Minimized to notification area',
+    minimizedToTray: 'Minimized to system tray',
+    minimizedToNotificationArea: 'Minimized to notification area',
+    minimizedToMenuBar: 'Minimized to menu bar',
   },
   nav: {
     home: 'Home',
@@ -628,7 +630,9 @@ export default {
     startup: {
       title: 'Startup Settings',
       description: 'Configure application startup and auto-run options',
-      autoHideToTrayOnAutostart: 'Hide to Notification Area on Auto-Launch',
+      autoHideToTrayOnAutostart: 'Hide to System Tray on Auto-Launch',
+      autoHideToNotificationAreaOnAutostart: 'Hide to Notification Area on Auto-Launch',
+      autoHideToMenuBarOnAutostart: 'Hide to Menu Bar on Auto-Launch',
       autoHideToTrayOnAutostartDesc:
         'Only applies when the app is auto-launched at sign-in. Disable it to show the main window on sign-in.',
       highPriority: 'High-Priority Startup (Windows Service)',
@@ -641,8 +645,14 @@ export default {
       highPriorityRepair: 'Repair',
       closeBehavior: 'Close Button Behavior',
       closeBehaviorDesc:
+        'Choose whether closing the window hides it to the system tray or destroys it for lower background memory usage',
+      closeBehaviorNotificationAreaDesc:
         'Choose whether closing the window hides it to the notification area or destroys it for lower background memory usage',
-      closeBehaviorHide: 'Hide to Notification Area',
+      closeBehaviorMenuBarDesc:
+        'Choose whether closing the window hides it to the menu bar or destroys it for lower background memory usage',
+      closeBehaviorHide: 'Hide to System Tray',
+      closeBehaviorHideNotificationArea: 'Hide to Notification Area',
+      closeBehaviorHideMenuBar: 'Hide to Menu Bar',
       closeBehaviorLightweight: 'Lightweight Mode (Destroy Window)',
       enabled: 'Launch on sign-in enabled',
       disabled: 'Launch on sign-in disabled',

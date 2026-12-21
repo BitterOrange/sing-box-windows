@@ -2,6 +2,13 @@
 
 ## [未发布]
 
+## [v2.6.3-rc2] - 2026-12-22
+
+### 🎨 优化
+
+- **按平台自适应驻留图标区域术语**：通过 `useTrayAreaText` 按操作系统自动显示官方名称（Windows「通知区域 / Notification Area」、macOS「菜单栏 / Menu Bar」、Linux 与兜底「系统托盘 / System Tray」），四套语言包（`zh-CN` / `en-US` / `ja-JP` / `ru-RU`）同步对齐。
+- **发布流水线优雅跳过未配置签名的 Android 构建**：`release.yml` 新增 `check-android-signing` 预检 job；当 `ANDROID_KEYSTORE_*` 四个 secret 未配置齐全时，自动跳过 `build-android` 与安卓产物下载，并输出 notice 提示，避免 fork 仓库发版出现失败红叉。
+
 ## [v2.6.3-rc1] - 2026-12-22
 
 ### ✨ 新功能

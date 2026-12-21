@@ -93,7 +93,7 @@
       <div v-if="props.autoStart" class="setting-row" style="padding-left: 24px">
         <div class="setting-info">
           <div class="setting-label">
-            {{ props.t('setting.startup.autoHideToTrayOnAutostart') }}
+            {{ autoHideOnAutostartText }}
           </div>
           <div class="setting-desc">
             {{ props.t('setting.startup.autoHideToTrayOnAutostartDesc') }}
@@ -146,7 +146,7 @@
       <div class="setting-row">
         <div class="setting-info">
           <div class="setting-label">{{ props.t('setting.startup.closeBehavior') }}</div>
-          <div class="setting-desc">{{ props.t('setting.startup.closeBehaviorDesc') }}</div>
+          <div class="setting-desc">{{ closeBehaviorDescText }}</div>
         </div>
         <n-select
           :value="props.trayCloseBehavior"
@@ -163,6 +163,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { SunnyOutline, MoonOutline, DesktopOutline } from '@vicons/ionicons5'
+import { useTrayAreaText } from '@/composables/useTrayAreaText'
 import type { Locale } from '@/stores/app/LocaleStore'
 import type { ThemeMode } from '@/stores/app/ThemeStore'
 import type { TrayCloseBehavior } from '@/stores/app/AppStore'
@@ -203,6 +204,8 @@ const props = defineProps<{
   selectAccentPreset: (value: string) => void | Promise<void>
   onCompactModeChange: (value: boolean) => void | Promise<void>
 }>()
+
+const { autoHideOnAutostartText, closeBehaviorDescText } = useTrayAreaText(props.t)
 
 const themeModes = computed(() => [
   {

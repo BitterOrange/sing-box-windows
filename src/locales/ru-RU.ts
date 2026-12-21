@@ -21,7 +21,9 @@ export default {
     gotIt: 'Понятно',
     running: 'Запущено',
     stopped: 'Остановлено',
-    minimizedToTray: 'Свёрнуто в область уведомлений',
+    minimizedToTray: 'Свёрнуто в системный трей',
+    minimizedToNotificationArea: 'Свёрнуто в область уведомлений',
+    minimizedToMenuBar: 'Свёрнуто в строку меню',
   },
 
   // 导航菜单
@@ -690,7 +692,9 @@ export default {
     startup: {
       title: 'Настройки запуска',
       description: 'Настройка запуска приложения и опций автозапуска',
-      autoHideToTrayOnAutostart: 'Скрывать в область уведомлений при автозапуске',
+      autoHideToTrayOnAutostart: 'Скрывать в системный трей при автозапуске',
+      autoHideToNotificationAreaOnAutostart: 'Скрывать в область уведомлений при автозапуске',
+      autoHideToMenuBarOnAutostart: 'Скрывать в строку меню при автозапуске',
       autoHideToTrayOnAutostartDesc:
         'Применяется только при автоматическом запуске во время входа в систему. Если выключить, при входе будет показано главное окно.',
       highPriority: 'Приоритетный запуск (служба Windows)',
@@ -703,8 +707,14 @@ export default {
       highPriorityRepair: 'Восстановить',
       closeBehavior: 'Поведение кнопки закрытия',
       closeBehaviorDesc:
+        'Выберите, скрывать окно в системный трей или уничтожать его для снижения фонового потребления памяти',
+      closeBehaviorNotificationAreaDesc:
         'Выберите, скрывать окно в область уведомлений или уничтожать его для снижения фонового потребления памяти',
-      closeBehaviorHide: 'Скрывать в область уведомлений',
+      closeBehaviorMenuBarDesc:
+        'Выберите, скрывать окно в строку меню или уничтожать его для снижения фонового потребления памяти',
+      closeBehaviorHide: 'Скрывать в системный трей',
+      closeBehaviorHideNotificationArea: 'Скрывать в область уведомлений',
+      closeBehaviorHideMenuBar: 'Скрывать в строку меню',
       closeBehaviorLightweight: 'Легкий режим (уничтожать окно)',
       enabled: 'Автозапуск при входе включён',
       disabled: 'Автозапуск при входе отключён',

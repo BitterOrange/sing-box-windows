@@ -43,8 +43,7 @@ schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS
 
 ## 安卓签名密钥（CI secrets）
 
-`release.yml` 的 `build-android` job 需要四个仓库 secret，
-缺少任何一个都会**直接失败**（不会静默产出未签名 APK）：
+`release.yml` 会先运行 `check-android-signing` 预检 job 检查以下四个仓库 secret：若未配置齐全（例如 fork 仓库），会自动优雅跳过 `build-android` 并输出 notice 提示，不阻塞桌面端预发布；配置齐全后则会构建并上传已签名的 APK。
 
 | Secret | 说明 |
 | --- | --- |

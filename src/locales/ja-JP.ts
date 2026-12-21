@@ -21,7 +21,9 @@ export default {
     gotIt: '了解しました',
     running: '実行中',
     stopped: '停止中',
-    minimizedToTray: '通知領域に最小化しました',
+    minimizedToTray: 'システムトレイに最小化しました',
+    minimizedToNotificationArea: '通知領域に最小化しました',
+    minimizedToMenuBar: 'メニューバーに最小化しました',
   },
 
   // 导航菜单
@@ -679,7 +681,9 @@ export default {
     startup: {
       title: '起動設定',
       description: 'アプリ起動と自動実行オプションを設定',
-      autoHideToTrayOnAutostart: '自動起動時に通知領域へ隠す',
+      autoHideToTrayOnAutostart: '自動起動時にシステムトレイへ隠す',
+      autoHideToNotificationAreaOnAutostart: '自動起動時に通知領域へ隠す',
+      autoHideToMenuBarOnAutostart: '自動起動時にメニューバーへ隠す',
       autoHideToTrayOnAutostartDesc:
         'サインイン時の自動起動でアプリが起動した時だけ有効です。無効にするとサインイン時にメインウィンドウを表示します。',
       highPriority: '高優先度起動（Windows サービス）',
@@ -692,8 +696,14 @@ export default {
       highPriorityRepair: '修復',
       closeBehavior: '閉じるボタンの動作',
       closeBehaviorDesc:
+        '閉じる時にシステムトレイへ隠すか、ウィンドウを破棄してバックグラウンドのメモリ使用量を下げるかを選択します',
+      closeBehaviorNotificationAreaDesc:
         '閉じる時に通知領域へ隠すか、ウィンドウを破棄してバックグラウンドのメモリ使用量を下げるかを選択します',
-      closeBehaviorHide: '通知領域に隠す',
+      closeBehaviorMenuBarDesc:
+        '閉じる時にメニューバーへ隠すか、ウィンドウを破棄してバックグラウンドのメモリ使用量を下げるかを選択します',
+      closeBehaviorHide: 'システムトレイに隠す',
+      closeBehaviorHideNotificationArea: '通知領域に隠す',
+      closeBehaviorHideMenuBar: 'メニューバーに隠す',
       closeBehaviorLightweight: '軽量モード（ウィンドウ破棄）',
       enabled: 'サインイン時の自動起動が有効',
       disabled: 'サインイン時の自動起動が無効',
