@@ -105,6 +105,44 @@
         />
       </div>
 
+      <div
+        v-if="props.autoStart && props.showHighPriorityAutostart"
+        class="setting-row"
+        style="padding-left: 24px"
+      >
+        <div class="setting-info">
+          <div class="setting-label">
+            {{ props.t('setting.startup.highPriority') }}
+          </div>
+          <div class="setting-desc">
+            {{ props.t('setting.startup.highPriorityDesc') }}
+          </div>
+          <div
+            v-if="props.highPriorityAutostart && props.highPriorityNeedsRepair"
+            class="setting-desc"
+            style="color: var(--n-color-warning, #f0a020); margin-top: 4px"
+          >
+            {{ props.t('setting.startup.highPriorityNeedsRepair') }}
+            <n-button
+              text
+              type="warning"
+              size="tiny"
+              :loading="props.highPriorityLoading"
+              style="margin-left: 8px"
+              @click="props.onHighPriorityRepair"
+            >
+              {{ props.t('setting.startup.highPriorityRepair') }}
+            </n-button>
+          </div>
+        </div>
+        <n-switch
+          :value="props.highPriorityAutostart"
+          :loading="props.highPriorityLoading"
+          :disabled="props.highPriorityLoading"
+          @update:value="props.onHighPriorityAutostartChange"
+        />
+      </div>
+
       <div class="setting-row">
         <div class="setting-info">
           <div class="setting-label">{{ props.t('setting.startup.closeBehavior') }}</div>
@@ -146,12 +184,18 @@ const props = defineProps<{
   showStartup?: boolean
   autoStart: boolean
   autoHideToTrayOnAutostart: boolean
+  showHighPriorityAutostart?: boolean
+  highPriorityAutostart?: boolean
+  highPriorityLoading?: boolean
+  highPriorityNeedsRepair?: boolean
   trayCloseBehavior: TrayCloseBehavior
   languageOptions: Option<Locale>[]
   trayCloseBehaviorOptions: Option<TrayCloseBehavior>[]
   accentPresets: string[]
   onAutoStartChange: (value: boolean) => void | Promise<void>
   onAutoHideToTrayOnAutostartChange: (value: boolean) => void | Promise<void>
+  onHighPriorityAutostartChange?: (value: boolean) => void | Promise<void>
+  onHighPriorityRepair?: () => void | Promise<void>
   onTrayCloseBehaviorChange: (value: TrayCloseBehavior) => void | Promise<void>
   onChangeLanguage: (value: string) => void | Promise<void>
   onThemeModeChange: (value: ThemeMode) => void | Promise<void>

@@ -4,6 +4,8 @@
 
 ### ✨ 新功能
 
+- **Windows 高优先级开机启动（启动器服务）**：参考 Wallpaper Engine 架构，新增受保护的 `SingBoxWindowsLauncher` Windows 服务，在用户登录（`WTS_SESSION_LOGON`）时立即拉起 GUI，避开 `HKCU\...\Run` 启动延迟。开启 TUN 时使用用户的管理员关联令牌免 UAC 启动；与 Run 项严格互斥。设置页「登录时自动启动」下新增子开关及状态修复入口，同时补齐同步启动崩溃日志（`startup-crash.log`）、拉起后 60s 存活观察与退避重试、基于 exe SHA-256 的服务拷贝刷新判定、以及 NSIS 卸载 hook 与服务 30s 宽限期兜底自清理，详见 `docs/windows-launcher-service.md`。
+- **统一四语「登录时自动启动」与「通知区域」术语**：将 `zh-CN` / `en-US` / `ja-JP` / `ru-RU` 中自启动与托盘相关的用户可见文案统一调整为「登录时自动启动」和「通知区域」（`Launch on Desktop Sign-in` / `Notification Area`），更准确地反映桌面会话登录时机与 Windows 官方术语。
 - **Linux 桌面端窗口恢复圆角**：`decorations: false` 的无边框窗口在 X11 与部分 Wayland 桌面环境下四角一直是直角。现在 Linux 构建期打开透明窗口（`tauri.linux.conf.json`），由页面 CSS 用 `clip-path` 裁出圆角并绘制 1px 外框，最大化 / 全屏时自动去掉圆角；Windows / macOS 行为不变。
 
 ## [v2.6.3] - 2026-12-16
