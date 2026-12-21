@@ -2,6 +2,8 @@
 
 ## [未发布]
 
+## [v2.6.3-rc1] - 2026-12-22
+
 ### ✨ 新功能
 
 - **Windows 高优先级开机启动（启动器服务）**：参考 Wallpaper Engine 架构，新增受保护的 `SingBoxWindowsLauncher` Windows 服务，在用户登录（`WTS_SESSION_LOGON`）时立即拉起 GUI，避开 `HKCU\...\Run` 启动延迟。开启 TUN 时使用用户的管理员关联令牌免 UAC 启动；与 Run 项严格互斥。设置页「登录时自动启动」下新增子开关及状态修复入口，同时补齐同步启动崩溃日志（`startup-crash.log`）、拉起后 60s 存活观察与退避重试、基于 exe SHA-256 的服务拷贝刷新判定、以及 NSIS 卸载 hook 与服务 30s 宽限期兜底自清理，详见 `docs/windows-launcher-service.md`。
