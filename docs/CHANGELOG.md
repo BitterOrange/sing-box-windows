@@ -2,6 +2,8 @@
 
 ## [未发布]
 
+## [v2.6.3-rc3] - 2026-12-23
+
 ### 🐛 修复
 
 - **Windows 启动器服务卸载后重装，重启后服务 exe 被误删导致 Event 7000 启动失败**：移除 `MoveFileExW(MOVEFILE_DELAY_UNTIL_REBOOT)` 重启待删除队列，改用独立隐藏 `cmd.exe` 延迟清理 `%ProgramFiles%\sing-box-windows-launcher` 目录，并在卸载 helper 中重试立即删除（`NotFound` 视为成功）。
