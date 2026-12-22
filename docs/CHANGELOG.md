@@ -2,6 +2,13 @@
 
 ## [未发布]
 
+### 🐛 修复
+
+- **Windows 启动器服务卸载后重装，重启后服务 exe 被误删导致 Event 7000 启动失败**：移除 `MoveFileExW(MOVEFILE_DELAY_UNTIL_REBOOT)` 重启待删除队列，改用独立隐藏 `cmd.exe` 延迟清理 `%ProgramFiles%\sing-box-windows-launcher` 目录，并在卸载 helper 中重试立即删除（`NotFound` 视为成功）。
+- **启动器服务状态检测补齐服务 exe 存在性检查**：`compute_status` 新增 `service_exe_exists` 判定；即使版本号与哈希匹配，只要服务 exe 缺失就会将 `needs_upgrade` 置为 `true`，设置页显示「修复」入口。
+- **失效用户注册清理移出登录拉起路径**：将 `prune_stale_users_and_check_empty` 改为独立后台线程 `spawn_prune_check` 执行，清理后无注册用户时通过 `ServiceEvent::SelfUninstall` 通知主循环二次确认并自卸载，避免其他账户的 30s 宽限期阻塞健康用户登录拉起。
+- **修正四语高优先级启动说明中的 TUN 提权表述**：明确仅当当前账户为管理员时开启 TUN 才能免 UAC 以管理员身份启动，标准用户账户仍需手动授权。
+
 ## [v2.6.3-rc2] - 2026-12-22
 
 ### 🎨 优化
